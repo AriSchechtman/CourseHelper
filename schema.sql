@@ -39,6 +39,8 @@ CREATE TABLE IF NOT EXISTS meetings (
     FOREIGN KEY(section_id) REFERENCES sections(id)
 );
 
+CREATE INDEX IF NOT EXISTS idx_meetings_section ON meetings(section_id);
+
 CREATE TABLE IF NOT EXISTS instructors (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE

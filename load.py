@@ -80,6 +80,8 @@ for section in sections:
         section_id = cur.lastrowid
 
         for meeting in section["schedules"]:
+            start_time = None if meeting["startTime"] == 0 else meeting["startTime"]
+            end_time = None if meeting["endTime"] == 0 else meeting["endTime"]
             cur.execute(
                 """
                 INSERT INTO meetings
@@ -91,8 +93,8 @@ for section in sections:
                     "section_id": section_id,
                     "weekdays": ''.join(meeting["days"]),
                     "locations": '; '.join(meeting["locations"]),
-                    "start_time": meeting["startTime"],
-                    "end_time": meeting["endTime"]
+                    "start_time": start_time,
+                    "end_time": end_time
                 },
             )
 

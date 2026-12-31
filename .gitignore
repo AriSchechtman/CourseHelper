@@ -1,3 +1,4 @@
 data/
 *.db
 test.ipynb
+__pycache__
